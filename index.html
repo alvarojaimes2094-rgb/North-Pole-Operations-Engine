@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>North Pole Operations Engine | Santa Claus Control Center</title>
+
+    <!-- FAVICON NAVIDEÑO (COPO DE NIEVE ❄️) -->
+
+    <link rel="icon" type="image/svg+xml" href="static/assets/favicon.svg">
+
+    <link rel="alternate icon" type="image/x-icon" href="static/assets/favicon.ico">
+
+    <link rel="shortcut icon" href="assets/favicon.ico">
+
+    
+
+    <!-- FUENTES GOOGLE Y FONT AWESOME -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="static/styles/style.css?v=4.3">
+
+</head>
+
+<body>
+
+
+
+    <!-- NAVBAR SUPERIOR GLASSMORPHIC -->
+
+    <header class="navbar">
+
+        <a href="#hero" class="nav-brand">
+
+            <img src="static/assets/favicon.svg" alt="Copo de Nieve" class="logo-snowflake" width="30" height="30">
+
+            <span class="brand-title">NORTH POLE OPS</span>
+
+        </a>
+
+
+
+        <!-- NAVEGACIÓN Y BOTÓN SQL EN LA MISMA LÍNEA -->
+
+        <nav class="navbar-nav-unified">
+
+            <a href="#hero" class="nav-link-btn active" id="nav-btn-inicio" onclick="selectNavHome(this)">INICIO</a>
+
+
+
+            <div class="nav-dropdown-wrapper">
+
+                <button class="nav-dropdown-btn" id="btn-ops-dropdown" onclick="toggleOpsDropdown(event)">
+
+                    <span>EXPLORAR OPERACIONES</span> <i class="fa-solid fa-chevron-down" id="dropdown-chevron"></i>
+
+                </button>
+
+                <div class="nav-dropdown-menu" id="ops-dropdown-menu">
+
+                    <a href="#kpis-section" onclick="selectOpsDropdown(event, this, '#kpis-section')">
+
+                        <i class="fa-solid fa-chart-line text-blue"></i> Censo & KPIs
+
+                    </a>
+
+                    <a href="#simulator-section" onclick="selectOpsDropdown(event, this, '#simulator-section')">
+
+                        <i class="fa-solid fa-bolt text-gold"></i> Simulador ACID
+
+                    </a>
+
+                    <a href="#emergency-section" onclick="selectOpsDropdown(event, this, '#emergency-section')">
+
+                        <i class="fa-solid fa-triangle-exclamation text-red"></i> Alerta de Ruta
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <button class="btn-sql-modal" onclick="openSqlModal('schema')" title="Ver Scripts SQL oficiales">
+
+                <i class="fa-solid fa-code"></i><span class="btn-sql-text"> Ver Scripts SQL</span>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HERO CINEMATOGRÁFICO LIMPIO: PAISAJE CON LUNA GIGANTE Y SANTA EN VUELO -->
+
+    <section id="hero" class="hero-landscape">
+
+        <!-- CAPA DE AMBIENTACIÓN SUAVE -->
+
+        <div class="hero-vignette"></div>
+
+
+
+        <!-- ZONA DE VUELO DE SANTA SOBRE LA LUNA GIGANTE (SIN TEXTOS QUE LO OBSTRUYAN) -->
+
+        <div class="moon-flight-zone">
+
+            <img src="static/assets/santa_vuelo.png" alt="Silueta de Santa Claus y Renos volando frente a la Luna Gigante" class="santa-flying-silhouette">
+
+        </div>
+
+
+
+        <!-- INDICADOR INFERIOR PARA DESLIZAR AL PANEL DE OPERACIONES -->
+
+        <a href="#kpis-section" class="hero-scroll-indicator" onclick="scrollToKpis(event)" title="Deslizar al Panel de Operaciones">
+
+            <span class="scroll-text">EXPLORAR OPERACIONES</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </a>
+
+
+
+        <!-- DEGRADADO SUAVE DE FUSIÓN CON EL DASHBOARD -->
+
+        <div class="hero-gradient-overlay"></div>
+
+    </section>
+
+
+
+    <!-- DASHBOARD OPERATIVO -->
+
+    <main class="dashboard-container">
+
+
+
+        <!-- SECCIÓN 1: KPIS Y CENSO GLOBAL -->
+
+        <section id="kpis-section">
+
+            <div class="section-divider">
+
+                <span class="section-badge"><i class="fa-solid fa-chart-line"></i> CENSO & DISPONIBILIDAD</span>
+
+                <h2 class="section-title">Monitoreo Operacional en Tiempo Real</h2>
+
+                <p class="section-desc">Cálculos ejecutados sobre la arquitectura relacional 3FN de <code>north_pole_ops</code></p>
+
+            </div>
+
+
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+
+                    <div class="kpi-icon kpi-blue"><i class="fa-solid fa-children"></i></div>
+
+                    <div class="kpi-info">
+
+                        <span class="kpi-label">Censo Global de Niños</span>
+
+                        <h3 id="kpi-total-ninos">30</h3>
+
+                        <div class="kpi-sub" id="kpi-sub-ninos"><strong>23 Nice</strong> &bull; 7 Naughty</div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-icon kpi-green"><i class="fa-solid fa-gifts"></i></div>
+
+                    <div class="kpi-info">
+
+                        <span class="kpi-label">Inventario en Talleres</span>
+
+                        <h3 id="kpi-stock-regalos">1,240</h3>
+
+                        <div class="kpi-sub" id="kpi-sub-regalos">8 modelos &bull; <strong>14 Duendes</strong> (91.2% Efic.)</div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-icon kpi-gold"><i class="fa-solid fa-sleigh"></i></div>
+
+                    <div class="kpi-info">
+
+                        <span class="kpi-label">Embarcado en Trineo</span>
+
+                        <h3 id="kpi-trineo">27 u.</h3>
+
+                        <div class="kpi-sub">Manifiesto listo para vuelo</div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="kpi-card">
+
+                    <div class="kpi-icon kpi-red"><i class="fa-solid fa-truck-fast"></i></div>
+
+                    <div class="kpi-info">
+
+                        <span class="kpi-label">Estado de Entregas</span>
+
+                        <h3 id="kpi-entregas">1 / 28</h3>
+
+                        <div class="kpi-sub" id="kpi-sub-entregas">Pendientes: <strong>27</strong> &bull; Incidentes: 0</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SECCIÓN 2: SIMULADOR TRANSACCIONAL ACID Y ALERTA DE EMERGENCIA -->
+
+        <!-- SECCIÓN 2: SIMULADOR TRANSACCIONAL ACID -->
+
+        <section id="simulator-section" class="glass-card section-operations-full">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-pill pill-gold"><i class="fa-solid fa-bolt"></i> MOTOR TRANSACCIONAL ACID</span>
+
+                    <h2>Simulador de Entregas de Nochebuena</h2>
+
+                </div>
+
+            </div>
+
+            <p class="card-desc">
+
+                Ejecuta transacciones directas en MySQL con <code>START TRANSACTION</code>, <code>SAVEPOINT</code>, <code>COMMIT</code> y <code>ROLLBACK</code> para garantizar que ningún regalo se duplique ni se pierda el stock.
+
+            </p>
+
+
+
+            <div class="simulator-controls">
+
+                <div class="control-group">
+
+                    <label for="select-entrega"><i class="fa-solid fa-crosshairs"></i> Seleccionar Paquete de Entrega:</label>
+
+                    <select id="select-entrega" class="select-styled" onchange="onEntregaSelectChange()">
+
+                        <option value="">Cargando paquetes de entrega...</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="simulator-actions">
+
+                    <button id="btn-main-deliver" class="btn btn-main-deliver" onclick="simulateDeliveryAction('smart')">
+
+                        <i class="fa-solid fa-parachute-box"></i> Simular Entrega en Tiempo Real (ACID)
+
+                    </button>
+
+                    <button id="btn-force-dog" class="btn btn-force-dog" onclick="simulateDeliveryAction('force_dog')">
+
+                        <i class="fa-solid fa-dog"></i> Simular Alarma de Mascota (ROLLBACK)
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="terminal-container">
+
+                    <div class="terminal-header">
+
+                        <div class="terminal-dots">
+
+                            <span class="dot red"></span>
+
+                            <span class="dot yellow"></span>
+
+                            <span class="dot green"></span>
+
+                        </div>
+
+                        <span class="terminal-title"><i class="fa-solid fa-terminal"></i> Terminal de Auditoría Transaccional MySQL</span>
+
+                        <button class="btn-terminal-clear" onclick="clearTerminal()"><i class="fa-solid fa-eraser"></i> Limpiar</button>
+
+                    </div>
+
+                    <div id="terminal-body" class="terminal-body">
+
+                        <div class="log-line text-muted">Listo para ejecutar transacciones. Haz clic en el botón verde superior...</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SECCIÓN 3: ALERTA DE EMERGENCIA DE SANTA CLAUS -->
+
+        <section id="emergency-section" class="glass-card section-operations-full">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-pill pill-red"><i class="fa-solid fa-triangle-exclamation"></i> MISIÓN PRIORITARIA</span>
+
+                    <h2>Alerta de Emergencia de Santa</h2>
+
+                </div>
+
+            </div>
+
+            <p class="card-desc">
+
+                Consulta en caliente del <strong>Top 5 de ciudades con mayor volumen de entregas pendientes para niños 'Nice'</strong>, integrando talleres y aplicando <code>COALESCE</code> en alertas meteorológicas o animales.
+
+            </p>
+
+
+
+            <div class="emergency-status-bar">
+
+                <div class="live-status-pill">
+
+                    <span class="status-dot-pulse"></span>
+
+                    <span>Monitoreo en Tiempo Real &bull; Sincronizado con Base de Datos</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th class="col-ciudad">Ciudad</th>
+
+                            <th class="col-pais">País</th>
+
+                            <th class="col-pendientes">Pendientes</th>
+
+                            <th class="col-regalos">Regalos Solicitados</th>
+
+                            <th class="col-alerta">Alerta de Ruta (COALESCE)</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="emergency-tbody">
+
+                        <tr>
+
+                            <td colspan="5" class="text-center text-muted">Cargando datos prioritarios desde el motor de base de datos...</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- FOOTER INSTITUCIONAL ELEGANTE -->
+
+    <footer class="footer">
+
+        <p><strong>Universidad Simón Bolívar &bull; Sede San José de Cúcuta</strong></p>
+
+        <p class="footer-sub">
+
+            Facultad de Ingenierías &bull; Programa de Ingeniería Multimedia &bull; Electiva en Base de Datos (2026-2)
+
+        </p>
+
+        <p class="footer-sub">
+
+            Evaluación Tercer Previo (70%) &bull; Profesor: Ing. Jefferson Aroni Garcés Torres &bull; Estudiante: Alvaro Andres Jaimes Valero
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- MODAL DE ALERTA DE PERRO GUARDIÁN (CONTINGENCIA EN TIEMPO REAL) -->
+
+    <div id="dog-alarm-modal" class="dog-modal-overlay">
+
+        <div class="dog-modal-card">
+
+            <div class="dog-modal-icon-wrapper">
+
+                <i class="fa-solid fa-dog"></i>
+
+            </div>
+
+            <span class="dog-modal-pill">🚨 ALERTA CRÍTICA DE NOCHEBUENA</span>
+
+            <h2 class="dog-modal-title">¡PERRO GUARDIÁN DETECTADO!</h2>
+
+            <p id="dog-modal-target" class="dog-modal-location">Hogar de Hina Sato en Tokio (Japón)</p>
+
+            <p class="dog-modal-desc">
+
+                La mascota de la casa ha despertado y vigila la chimenea. Para evitar ser descubiertos y salvar el regalo, el motor relacional ejecutó de inmediato un <strong>ROLLBACK TO SAVEPOINT</strong>.
+
+            </p>
+
+
+
+            <div class="dog-modal-specs">
+
+                <div class="spec-row">
+
+                    <span class="spec-label">Regalo a Salvo:</span>
+
+                    <span id="dog-modal-regalo" class="spec-val-green">Robot Programable</span>
+
+                </div>
+
+                <div class="spec-row">
+
+                    <span class="spec-label">Instrucción ACID:</span>
+
+                    <span class="spec-val-gold">ROLLBACK TO SAVEPOINT regalo_depositado;</span>
+
+                </div>
+
+                <div class="spec-row">
+
+                    <span class="spec-label">Stock en Trineo:</span>
+
+                    <span class="spec-val-green">INTACTO (0 unidades perdidas)</span>
+
+                </div>
+
+                <div class="spec-row">
+
+                    <span class="spec-label">Nuevo Estado:</span>
+
+                    <span class="spec-val-gold">Reintento Programado (04:00 AM)</span>
+
+                </div>
+
+            </div>
+
+
+
+            <button class="btn-dog-dismiss" onclick="closeDogAlarmModal()">
+
+                <i class="fa-solid fa-shield-halved"></i> Entendido &bull; Continuar Operaciones
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MODAL INTERACTIVO: VISOR DE SCRIPTS SQL (COMPONENTE A) -->
+
+    <div id="sql-modal" class="sql-modal" onclick="if(event.target === this) closeSqlModal()">
+
+        <div class="sql-modal-content">
+
+            <div class="sql-modal-header">
+
+                <div class="sql-modal-title">
+
+                    <i class="fa-solid fa-code" style="color: var(--accent-blue);"></i>
+
+                    <h3>Scripts SQL Oficiales</h3>
+
+                    <span id="sql-file-badge" class="sql-badge-pill">01_schema_3fn.sql</span>
+
+                </div>
+
+                <button class="btn-close-modal" onclick="closeSqlModal()" title="Cerrar">&times;</button>
+
+            </div>
+
+            
+
+            <div class="sql-modal-nav">
+
+                <div class="sql-tabs">
+
+                    <button class="sql-tab-btn active" data-tab="schema" onclick="switchSqlTab('schema')">
+
+                        <i class="fa-solid fa-file-code"></i> 01_schema_3fn.sql
+
+                    </button>
+
+                    <button class="sql-tab-btn" data-tab="seed" onclick="switchSqlTab('seed')">
+
+                        <i class="fa-solid fa-file-lines"></i> 02_seed_data.sql
+
+                    </button>
+
+                    <button class="sql-tab-btn" data-tab="queries" onclick="switchSqlTab('queries')">
+
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> 03_queries_santa.sql
+
+                    </button>
+
+                    <button class="sql-tab-btn" data-tab="transactions" onclick="switchSqlTab('transactions')">
+
+                        <i class="fa-solid fa-bolt"></i> 04_realtime_delivery.sql
+
+                    </button>
+
+                </div>
+
+                <div class="sql-modal-actions">
+
+                    <button id="btn-copy-sql" class="btn-action-sql" onclick="copySqlCode()">
+
+                        <i class="fa-solid fa-copy"></i> Copiar Código
+
+                    </button>
+
+                    <button class="btn-action-sql" onclick="downloadSqlFile()">
+
+                        <i class="fa-solid fa-download"></i> Descargar .sql
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="sql-code-container">
+
+                <pre><code id="sql-code-display">-- Cargando código SQL...</code></pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SCRIPTS -->
+
+    <script src="static/scripts/sql_data.js?v=4.3"></script>
+
+    <script src="static/scripts/dashboard.js?v=4.3"></script>
+
+
+
+    
+
+
+
+</body>
+
+</html>
+
+
+
+
+
